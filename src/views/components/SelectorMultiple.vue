@@ -20,9 +20,12 @@ const resumen = computed(() => {
   return n === 1 ? String(props.modelValue[0]) : `${n} opciones`
 })
 
-const alternar = (opcion) => {
+/** Clic: deja solo esa opción (o la quita si ya era la única). Ctrl/Cmd + clic: agrega o quita sin perder las demás. */
+const elegir = (opcion, e) => {
   const v = props.modelValue
-  emit('update:modelValue', v.includes(opcion) ? v.filter((x) => x !== opcion) : [...v, opcion])
+  const marcada = v.includes(opcion)
+  if (e.ctrlKey || e.metaKey) emit('update:modelValue', marcada ? v.filter((x) => x !== opcion) : [...v, opcion])
+  else emit('update:modelValue', marcada && v.length === 1 ? [] : [opcion])
 }
 const cerrarConEscape = () => {
   abierto.value = false
@@ -47,14 +50,12 @@ onBeforeUnmount(() => ['pointerdown', 'focusin'].forEach((t) => document.removeE
       <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
     </button>
     <div v-if="abierto" class="lista" role="group" :aria-labelledby="`${id}-e`">
-      <label>
-        <input type="checkbox" :checked="!modelValue.length" @change="emit('update:modelValue', [])" />
-        <span>{{ todos }}</span>
-      </label>
-      <label v-for="o in opciones" :key="o">
-        <input type="checkbox" :checked="modelValue.includes(o)" @change="alternar(o)" />
-        <span>{{ o }}</span>
-      </label>
+      <p class="ayuda">Ctrl + clic para elegir varias</p>
+      <button type="button" class="opcion" :aria-pressed="!modelValue.length" @click="emit('update:modelValue', [])">{{ todos }}</button>
+      <button
+        v-for="o in opciones" :key="o" type="button" class="opcion"
+        :aria-pressed="modelValue.includes(o)" @click="elegir(o, $event)"
+      >{{ o }}</button>
     </div>
   </div>
 </template>
@@ -77,7 +78,12 @@ onBeforeUnmount(() => ['pointerdown', 'focusin'].forEach((t) => document.removeE
   padding: 6px; border: 1px solid var(--linea); border-radius: 8px; background: #fff;
   box-shadow: 0 8px 24px rgb(31 27 46 / 0.16);
 }
-.lista label { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: 5px; font-size: 13px; cursor: pointer; }
-.lista label:hover { background: #f1f4f7; }
-.lista input { flex: none; margin: 2px 0 0; accent-color: var(--indigo); }
+.ayuda { padding: 4px 8px 6px; font-size: 12px; color: var(--tinta-suave); }
+.opcion {
+  display: block; width: 100%; padding: 6px 8px; border: 0; border-radius: 5px;
+  background: none; font-size: 13px; text-align: left; cursor: pointer;
+}
+.opcion + .opcion { margin-top: 1px; }
+.opcion:hover { background: #f1f4f7; }
+.opcion[aria-pressed='true'] { background: var(--indigo); color: #fff; font-weight: 600; }
 </style>
