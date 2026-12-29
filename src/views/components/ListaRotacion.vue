@@ -11,7 +11,7 @@ const periodo = computed(() => {
 })
 const columnas = computed(() => [
   { id: 'sale', titulo: 'Deben hacer rotación', guias: props.rotacion.salen, icono: '✔', vacio: 'No hay guías que deban hacer rotación' },
-  { id: 'entra', titulo: 'Entran a rotación', guias: props.rotacion.entran, icono: '➜', vacio: 'No hay guías que entren a rotación' },
+  { id: 'entra', titulo: 'Entran de rotación', guias: props.rotacion.entran, icono: '➜', vacio: 'No hay guías que entren a rotación' },
 ])
 </script>
 
