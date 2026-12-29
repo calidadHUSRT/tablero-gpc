@@ -54,7 +54,7 @@ Flujo: la vista emite un evento, el controlador cambia el filtro, el modelo reca
 | Guías medidas | Guías con al menos una medición en el último año | `GUIAS` |
 | Especialidades | Conteo distinto | `ESPECIALIDADES` |
 | Línea | Promedio simple de % de cumplimiento por trimestre | Promedio de `%CUMPLIMIENTO` |
-| Matriz | Valor máximo de la guía en el trimestre | `HTML_GPC` |
+| Matriz | Valor máximo de la guía en el trimestre. Incluye toda guía con mediciones en los años mostrados (el Power BI solo las del último año) | `HTML_GPC` |
 | Deben hacer rotación | No normativa y más de 90 % en los dos trimestres evaluados | `Cumple T2 y T3 2026` |
 | Entran a rotación | No normativa, sin medición en esos dos trimestres y medida ese año | `Entran T2 y T3 2026` |
 

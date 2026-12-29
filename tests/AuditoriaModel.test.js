@@ -66,6 +66,14 @@ test('los filtros no ofrecen opciones sin mediciones en los años mostrados', ()
   }
 })
 
+test('la matriz incluye las guías medidas solo en 2025', () => {
+  const { anios, filas } = modelo.matriz({ ...filtrosVacios(), guia: ['GPC HIPOTIROIDISMO'] })
+  assert.deepEqual(anios, [2025, 2026])
+  assert.deepEqual(filas.map((f) => f.guia), ['GPC HIPOTIROIDISMO'])
+  assert.deepEqual(filas[0].celdas.map((c) => c.valor !== null), [true, true, false, false, false, false, false, false])
+  assert.deepEqual(modelo.matriz(filtrosVacios()).filas.map((f) => f.guia), modelo.opciones('guia', filtrosVacios()))
+})
+
 test('al cambiar un filtro se quita lo elegido que ya no coincide', () => {
   const especialidades = modelo.opciones('especialidad', filtrosVacios())
   const servicio = modelo.opciones('servicio', filtrosVacios())[0]

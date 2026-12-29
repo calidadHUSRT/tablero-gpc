@@ -14,7 +14,7 @@ defineProps({
         <li><i class="sin-dato"></i>Sin medición</li>
       </ul>
     </header>
-    <p v-if="!matriz.filas.length" class="vacio">Ninguna guía con estos filtros tiene mediciones en el último año.</p>
+    <p v-if="!matriz.filas.length" class="vacio">No hay mediciones con estos filtros.</p>
     <div v-else class="desplazable" tabindex="0" aria-label="Tabla de cumplimiento por guía y trimestre">
       <table>
         <thead>

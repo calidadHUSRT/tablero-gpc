@@ -99,12 +99,15 @@ export class AuditoriaModel {
     })
   }
 
-  /** DAX: HTML_GPC. Matriz guía × trimestre con semáforo. */
+  /**
+   * DAX: HTML_GPC. Matriz guía × trimestre con semáforo.
+   * A diferencia del Power BI, incluye toda guía con mediciones en los años mostrados, no solo las del último año.
+   */
   matriz(filtros) {
     const registros = this.filtrar(filtros)
     const anios = unicos(registros.map((r) => r.anio))
     const columnas = anios.flatMap((anio) => TRIMESTRES.map((trimestre) => ({ anio, trimestre })))
-    const filas = this.guiasVigentes(filtros).map((guia) => {
+    const filas = unicos(registros.filter(medido).map((r) => r.guia)).map((guia) => {
       const propios = registros.filter((r) => r.guia === guia)
       return {
         guia,
