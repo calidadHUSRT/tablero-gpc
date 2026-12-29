@@ -60,6 +60,14 @@ export class AuditoriaModel {
     return unicos([...this.filtrar(filtros, campo).map((r) => r[campo]), ...filtros[campo]])
   }
 
+  /** Quita de cada filtro lo elegido que ya no tiene datos con los demás. Si nada coincide, no toca la selección. */
+  depurar(filtros) {
+    const registros = this.filtrar(filtros)
+    if (!registros.length) return { ...filtros }
+    const listas = CAMPOS_LISTA.map((c) => [c, filtros[c].filter((v) => registros.some((r) => r[c] === v))])
+    return { ...filtros, ...Object.fromEntries(listas) }
+  }
+
   /** DAX: GUIAS. Guías con al menos una medición en el último año. */
   guiasVigentes(filtros) {
     const enContexto = new Set(this.filtrar(filtros).map((r) => r.guia))

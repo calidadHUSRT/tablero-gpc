@@ -28,6 +28,8 @@ export function useTableroController(modelo = new AuditoriaModel(registros)) {
 
   const cambiarFiltro = (campo, valor) => {
     filtros[campo] = valor
+    // La palabra clave no depura: mientras se escribe, borraría opciones que el usuario sí quiere.
+    if (campo !== 'palabra') Object.assign(filtros, modelo.depurar(filtros))
   }
   const limpiarFiltros = () => Object.assign(filtros, filtrosVacios())
 

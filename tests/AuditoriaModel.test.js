@@ -40,6 +40,30 @@ test('el filtro de año no cambia la evaluación de rotación', () => {
   assert.ok(con2025.salen.length > 0)
 })
 
+test('cada filtro limita las opciones de los demás', () => {
+  const campos = ['anio', 'servicio', 'especialidad', 'guia']
+  for (const campo of campos) {
+    for (const valor of modelo.opciones(campo, filtrosVacios())) {
+      const filtros = { ...filtrosVacios(), [campo]: [valor] }
+      const registros = modelo.registros.filter((r) => r[campo] === valor)
+      for (const otro of campos.filter((c) => c !== campo)) {
+        assert.deepEqual(new Set(modelo.opciones(otro, filtros)), new Set(registros.map((r) => r[otro])))
+      }
+    }
+  }
+})
+
+test('al cambiar un filtro se quita lo elegido que ya no coincide', () => {
+  const especialidades = modelo.opciones('especialidad', filtrosVacios())
+  const servicio = modelo.opciones('servicio', filtrosVacios())[0]
+  const validas = modelo.opciones('especialidad', { ...filtrosVacios(), servicio: [servicio] })
+  assert.ok(validas.length < especialidades.length)
+  const filtros = { ...filtrosVacios(), servicio: [servicio], especialidad: especialidades }
+  assert.deepEqual(modelo.depurar(filtros), { ...filtros, especialidad: validas })
+  const sinDatos = { ...filtros, palabra: 'zzzz' }
+  assert.deepEqual(modelo.depurar(sinDatos), sinDatos)
+})
+
 test('la palabra clave ignora tildes y mayúsculas', () => {
   const buscar = (palabra) => modelo.guiasVigentes({ ...filtrosVacios(), palabra }).length
   assert.equal(buscar('neumonía'), buscar('NEUMONIA'))
