@@ -55,14 +55,17 @@ export class AuditoriaModel {
     )
   }
 
-  /** Opciones de un filtro según lo elegido en los demás (segmentadores en cascada). */
+  /**
+   * Opciones de un filtro según lo elegido en los demás (segmentadores en cascada).
+   * Solo cuentan los registros con medición: los programados sin porcentaje dejarían el tablero vacío.
+   */
   opciones(campo, filtros) {
-    return unicos([...this.filtrar(filtros, campo).map((r) => r[campo]), ...filtros[campo]])
+    return unicos([...this.filtrar(filtros, campo).filter(medido).map((r) => r[campo]), ...filtros[campo]])
   }
 
-  /** Quita de cada filtro lo elegido que ya no tiene datos con los demás. Si nada coincide, no toca la selección. */
+  /** Quita de cada filtro lo elegido que ya no tiene mediciones con los demás. Si nada coincide, no toca la selección. */
   depurar(filtros) {
-    const registros = this.filtrar(filtros)
+    const registros = this.filtrar(filtros).filter(medido)
     if (!registros.length) return { ...filtros }
     const listas = CAMPOS_LISTA.map((c) => [c, filtros[c].filter((v) => registros.some((r) => r[c] === v))])
     return { ...filtros, ...Object.fromEntries(listas) }

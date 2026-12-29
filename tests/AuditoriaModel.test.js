@@ -45,9 +45,22 @@ test('cada filtro limita las opciones de los demás', () => {
   for (const campo of campos) {
     for (const valor of modelo.opciones(campo, filtrosVacios())) {
       const filtros = { ...filtrosVacios(), [campo]: [valor] }
-      const registros = modelo.registros.filter((r) => r[campo] === valor)
+      const registros = modelo.registros.filter((r) => r[campo] === valor && r.cumplimiento !== null)
       for (const otro of campos.filter((c) => c !== campo)) {
         assert.deepEqual(new Set(modelo.opciones(otro, filtros)), new Set(registros.map((r) => r[otro])))
+      }
+    }
+  }
+})
+
+test('los filtros no ofrecen opciones sin mediciones en los años mostrados', () => {
+  const ambulatoria = { ...filtrosVacios(), servicio: ['ATENCIÓN AMBULATORIA'] }
+  assert.ok(!modelo.opciones('especialidad', ambulatoria).includes('CARDIOLOGÍA'))
+  for (const servicio of modelo.opciones('servicio', filtrosVacios())) {
+    const conServicio = { ...filtrosVacios(), servicio: [servicio] }
+    for (const campo of ['anio', 'especialidad', 'guia']) {
+      for (const valor of modelo.opciones(campo, conServicio)) {
+        assert.ok(modelo.tendencia({ ...conServicio, [campo]: [valor] }).length > 0, `${servicio} / ${valor}`)
       }
     }
   }
