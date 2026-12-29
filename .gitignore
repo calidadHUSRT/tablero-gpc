@@ -1,0 +1,10 @@
+node_modules
+dist
+*.log
+.DS_Store
+
+# El Excel trae hojas internas (p. ej. coordinadores): no se publica.
+# Al repositorio solo sube src/models/datos/auditorias.json
+*.xlsx
+*.xls
+*.pbix

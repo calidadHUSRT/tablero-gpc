@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light;
+  /* Tomados del logo del programa */
+  --indigo: #32146f;
+  --turquesa: #00a9a5;
+  --tinta: #1f1b2e;
+  --tinta-suave: #5c5870;
+  --linea: #dcdfe8;
+  --fondo: #eef3f5;
+  --panel: #ffffff;
+  /* Semáforo del Power BI */
+  --critico: #ff4d4d;
+  --medio: #fff200;
+  --bueno: #38bdf5;
+  --optimo: #92d050;
+  --sin-dato: #e4e6ea;
+  --sale: #15803d;
+  --entra: #2563eb;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 14px/1.4 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+}
+
+h1, h2, p, ul { margin: 0; padding: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--turquesa); outline-offset: 2px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.titulo-panel { font-size: 15px; font-weight: 700; color: var(--indigo); }
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
