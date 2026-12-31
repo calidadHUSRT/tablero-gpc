@@ -29,6 +29,16 @@ for (const [caso, esperado] of Object.entries(referencia)) {
   })
 }
 
+test('el promedio general pondera cada medición y respeta los filtros', () => {
+  for (const filtros of [filtrosVacios(), { ...filtrosVacios(), anio: [2026] }]) {
+    const serie = modelo.tendencia(filtros)
+    const total = serie.reduce((s, p) => s + p.mediciones, 0)
+    const esperado = serie.reduce((s, p) => s + p.promedio * p.mediciones, 0) / total
+    assert.ok(Math.abs(modelo.promedioGeneral(filtros).valor - esperado) < 1e-9)
+  }
+  assert.deepEqual(modelo.promedioGeneral({ ...filtrosVacios(), palabra: 'zzzz' }), { valor: null, nivel: null, anios: [] })
+})
+
 test('semáforo de la matriz', () => {
   assert.deepEqual([0.55, 0.56, 0.84, 0.85, 0.89, 0.9, null].map(nivelDe),
     ['critico', 'medio', 'medio', 'bueno', 'bueno', 'optimo', null])

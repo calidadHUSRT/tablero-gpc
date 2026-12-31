@@ -83,6 +83,17 @@ export class AuditoriaModel {
     return new Set(this.filtrar(filtros).map((r) => r.especialidad)).size
   }
 
+  /** Promedio simple de todas las mediciones según los filtros; null si no hay. No existe en el Power BI. */
+  promedioGeneral(filtros) {
+    const registros = this.filtrar(filtros).filter(medido)
+    const valor = registros.length ? registros.reduce((s, r) => s + r.cumplimiento, 0) / registros.length : null
+    return {
+      valor,
+      nivel: nivelDe(valor),
+      anios: unicos(registros.map((r) => r.anio)),
+    }
+  }
+
   /** Gráfico de líneas: promedio de % de cumplimiento por año y trimestre. */
   tendencia(filtros) {
     const registros = this.filtrar(filtros).filter(medido)

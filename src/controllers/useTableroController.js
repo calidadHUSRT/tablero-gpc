@@ -20,6 +20,7 @@ export function useTableroController(modelo = new AuditoriaModel(registros)) {
     guias: modelo.guiasVigentes(filtros).length,
     especialidades: modelo.totalEspecialidades(filtros),
     ultimoAnio: modelo.ultimoAnio,
+    promedio: modelo.promedioGeneral(filtros),
   }))
   const tendencia = computed(() => modelo.tendencia(filtros))
   const matriz = computed(() => modelo.matriz(filtros))
